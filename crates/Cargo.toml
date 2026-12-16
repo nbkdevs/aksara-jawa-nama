@@ -1,0 +1,23 @@
+[package]
+name = "aksara-jawa-nama"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Ubah nama Latin menjadi Aksara Jawa menurut bunyinya, dengan opsi murda dan swara, pemenggalan suku kata, dan catatan ejaan yang perlu diperiksa. Pustaka dan CLI tanpa dependensi."
+license = "MIT"
+readme = "README.md"
+homepage = "https://alihaksarajawa.id/aksara-jawa-nama/"
+repository = "https://github.com/nbkdevs/aksara-jawa-nama"
+documentation = "https://docs.rs/aksara-jawa-nama"
+keywords = ["aksara-jawa", "javanese", "transliteration", "nama", "unicode"]
+categories = ["text-processing", "command-line-utilities"]
+authors = ["Alih Aksara Jawa <nbkdevs@gmail.com>"]
+include = ["src/**", "tests/**", "README.md", "LICENSE", "Cargo.toml"]
+
+[lib]
+name = "aksara_jawa_nama"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aksara-jawa-nama"
+path = "src/main.rs"

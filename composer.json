@@ -1,0 +1,19 @@
+{
+  "name": "alihaksarajawa/aksara-jawa-nama",
+  "description": "Ubah nama Latin menjadi Aksara Jawa menurut bunyinya, dengan opsi murda dan swara, pemenggalan suku kata, dan catatan ejaan yang perlu diperiksa. Pustaka dan CLI PHP tanpa dependensi.",
+  "type": "library",
+  "keywords": ["aksara-jawa", "aksara jawa", "javanese", "transliteration", "nama", "unicode", "indonesia"],
+  "homepage": "https://alihaksarajawa.id/aksara-jawa-nama/",
+  "license": "MIT",
+  "authors": [
+    { "name": "Alih Aksara Jawa", "email": "nbkdevs@gmail.com", "homepage": "https://alihaksarajawa.id/aksara-jawa-nama/" }
+  ],
+  "support": {
+    "issues": "https://github.com/nbkdevs/aksara-jawa-nama/issues",
+    "source": "https://github.com/nbkdevs/aksara-jawa-nama"
+  },
+  "require": { "php": ">=7.4", "ext-mbstring": "*" },
+  "autoload": { "psr-4": { "AlihAksaraJawa\\AksaraJawaNama\\": "php/src/" } },
+  "bin": ["php/bin/aksara-jawa-nama"],
+  "scripts": { "test": "php php/tests/jalankan.php" }
+}

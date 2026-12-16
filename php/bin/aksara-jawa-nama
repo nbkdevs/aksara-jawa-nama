@@ -1,0 +1,126 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use AlihAksaraJawa\AksaraJawaNama\PengubahNama;
+
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php', __DIR__ . '/../autoload.php'] as $a) {
+    if (is_file($a)) {
+        require $a;
+        break;
+    }
+}
+if (!class_exists(PengubahNama::class)) {
+    require __DIR__ . '/../src/PengubahNama.php';
+}
+
+$bantuan = <<<TEKS
+aksara-jawa-nama — ubah nama Latin menjadi Aksara Jawa menurut bunyinya
+
+PEMAKAIAN:
+    aksara-jawa-nama [OPSI] [NAMA...]
+    echo "Sari" | aksara-jawa-nama
+
+Jika NAMA tidak diberikan, nama dibaca dari masukan standar (satu nama per baris).
+
+OPSI:
+    -m, --murda        pakai aksara murda untuk konsonan awal berhuruf kapital
+    -s, --swara        tulis vokal awal kata dengan aksara swara
+    -e, --e-taling     baca huruf e tanpa tanda sebagai taling (é), bukan pepet
+    -k, --suku-kata    pisahkan suku kata dengan tanda hubung
+    -u, --urai         tampilkan uraian tiap aksara beserta kode Unicode
+    -c, --catatan      tampilkan catatan ejaan yang perlu diperiksa
+        --json         keluaran JSON (aksara, suku kata, catatan)
+    -h, --bantuan      tampilkan bantuan ini
+    -V, --versi        tampilkan versi
+
+CONTOH:
+    aksara-jawa-nama "Sari Wulandari"
+    aksara-jawa-nama --murda --urai "Bagus Setiawan"
+    aksara-jawa-nama --suku-kata --catatan Seno
+
+Hasil adalah draf ejaan berdasarkan bunyi; periksa kembali sebelum dipakai.
+Dibuat oleh Alih Aksara Jawa (MIT).
+TEKS;
+
+$opsi = ['murda' => false, 'swara' => false, 'e_taling' => false, 'suku_kata' => false];
+$urai = $catatan = $json = false;
+$nama = [];
+$hanyaNama = false;
+foreach (array_slice($argv, 1) as $a) {
+    if ($hanyaNama || $a === '' || $a[0] !== '-' || $a === '-') {
+        if ($a === '-' && !$hanyaNama) {
+            continue;
+        }
+        $nama[] = $a;
+        continue;
+    }
+    switch ($a) {
+        case '--': $hanyaNama = true; break;
+        case '-m': case '--murda': $opsi['murda'] = true; break;
+        case '-s': case '--swara': $opsi['swara'] = true; break;
+        case '-e': case '--e-taling': $opsi['e_taling'] = true; break;
+        case '-k': case '--suku-kata': $opsi['suku_kata'] = true; break;
+        case '-u': case '--urai': $urai = true; break;
+        case '-c': case '--catatan': $catatan = true; break;
+        case '--json': $json = true; break;
+        case '-h': case '--bantuan': case '--help': echo $bantuan, "\n"; exit(0);
+        case '-V': case '--versi': case '--version': echo 'aksara-jawa-nama ', PengubahNama::VERSI, "\n"; exit(0);
+        default:
+            fwrite(STDERR, "Opsi tidak dikenal: {$a}\nCoba: aksara-jawa-nama --bantuan\n");
+            exit(2);
+    }
+}
+
+if ($nama === []) {
+    $masukan = stream_get_contents(STDIN);
+    foreach (preg_split('/\R/u', (string) $masukan) ?: [] as $baris) {
+        $baris = trim($baris);
+        if ($baris !== '') {
+            $nama[] = $baris;
+        }
+    }
+}
+if ($nama === []) {
+    fwrite(STDERR, "Tidak ada nama yang diberikan.\nCoba: aksara-jawa-nama --bantuan\n");
+    exit(2);
+}
+
+$hasilJson = [];
+foreach ($nama as $n) {
+    $h = PengubahNama::ubahNama($n, $opsi);
+    if ($json) {
+        $bagian = [];
+        foreach ($h['bagian'] as $b) {
+            if ($b['kata']) {
+                $bagian[] = ['latin' => $b['latin'], 'aksara' => $b['aksara'], 'suku' => $b['suku']];
+            }
+        }
+        $hasilJson[] = ['nama' => $n, 'aksara' => $h['aksara'], 'bagian' => $bagian, 'catatan' => $h['catatan']];
+        continue;
+    }
+    echo $h['aksara'], "\n";
+    if ($urai) {
+        foreach ($h['bagian'] as $b) {
+            if (!$b['kata']) {
+                continue;
+            }
+            echo '  ', $b['latin'], ' → ', implode(' · ', $b['suku']), "\n";
+            foreach (preg_split('//u', $b['aksara'], -1, PREG_SPLIT_NO_EMPTY) ?: [] as $c) {
+                if ($c === '-') {
+                    continue;
+                }
+                echo '    ', $c, '  ', PengubahNama::kodeUnicode($c)[0], '  ', PengubahNama::namaAksara($c) ?? '?', "\n";
+            }
+        }
+    }
+    if ($catatan) {
+        foreach ($h['catatan'] as $c) {
+            echo '  Catatan: ', $c, "\n";
+        }
+    }
+}
+if ($json) {
+    echo json_encode($hasilJson, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), "\n";
+}
