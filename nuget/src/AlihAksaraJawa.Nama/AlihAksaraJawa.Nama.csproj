@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>AlihAksaraJawa.Nama</RootNamespace>
+    <PackageId>AlihAksaraJawa.Nama</PackageId>
+    <Title>Alih Aksara Jawa Nama</Title>
+    <Version>1.0.0</Version>
+    <Authors>Alih Aksara Jawa</Authors>
+    <Company>Alih Aksara Jawa</Company>
+    <Description>Ubah nama Latin menjadi Aksara Jawa menurut bunyinya, dengan opsi murda dan swara, pemenggalan suku kata, dan catatan ejaan yang perlu diperiksa. Pustaka C# tanpa dependensi, jalan offline, memakai Unicode blok Javanese (U+A980–U+A9DF).</Description>
+    <PackageTags>aksara-jawa;javanese;alih-aksara;nama;transliterasi;unicode;indonesia</PackageTags>
+    <PackageProjectUrl>https://alihaksarajawa.id/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nbkdevs/aksara-jawa-nama</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

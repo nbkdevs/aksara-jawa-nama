@@ -58,3 +58,7 @@ Cek ulang sisa hari sebelumnya:
 - Edge Add-ons (baris 2): pencarian Edge Add-ons "Keyboard Aksara Jawa" tidak menemukan ekstensi kita (belum dikirim). Masih tertunda.
 - Amazon Appstore (baris 5–15): pencarian "Keyboard Aksara Jawa" di amazon.com, .it, .de, .es, .co.jp, .ca, .com.br, .com.mx, .com.au tidak menemukan aplikasi kita; .co.uk dan .fr memberi halaman galat/kosong. Tetap Pending Review.
 - AMO baris 3 dan 16: tetap LIVE (API publik 200), tidak berubah.
+
+## 17 Des 2026 (Kamis, Hari 6)
+- NuGet `AlihAksaraJawa.Nama` 1.0.0 (baris 38): LIVE https://www.nuget.org/packages/AlihAksaraJawa.Nama . Sumber: `nuget/` (pustaka net8.0 + netstandard2.0, CLI di `nuget/cli`, tes di `nuget/tests`; 13 tes xunit lulus; keluaran identik dengan crate Rust pada 4.016 nama × 16 kombinasi opsi). "Project website" dan README URL polos → beranda, rel nofollow (Nofollow).
+- lib.rs (baris 41): LIVE https://lib.rs/crates/aksara-jawa-nama . "Aksara Jawa nama" dan "Home (alihaksarajawa.id)" → /aksara-jawa-nama/, rel nofollow ugc (Nofollow).

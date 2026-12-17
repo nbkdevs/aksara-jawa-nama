@@ -2,3 +2,7 @@ target/
 vendor/
 composer.lock
 Cargo.lock.bak
+bin/
+obj/
+*.nupkg
+*.snupkg
