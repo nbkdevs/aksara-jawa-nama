@@ -8,8 +8,8 @@ Untuk menulis [nama dalam Aksara Jawa](https://alihaksarajawa.id/aksara-jawa-nam
 
 | Folder | Isi |
 |---|---|
-| `crates/` | crate Rust `aksara-jawa-nama` (pustaka + CLI) |
-| `php/` | paket PHP `alihaksarajawa/aksara-jawa-nama` (pustaka + CLI) |
+| `crates/` | crate Rust [`aksara-jawa-nama`](https://crates.io/crates/aksara-jawa-nama) (pustaka + CLI) |
+| `php/` | paket PHP [`alihaksarajawa/aksara-jawa-nama`](https://packagist.org/packages/alihaksarajawa/aksara-jawa-nama) (pustaka + CLI) |
 
 ## Rust
 
